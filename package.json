@@ -1,0 +1,25 @@
+{
+  "name": "weread-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "微信读书导出 — 把微信读书网页版书籍导出为 EPUB 的 Electron 桌面应用",
+  "main": "src/main.js",
+  "author": "TimmySheep",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "demo": "node scripts/fixture-demo.js",
+    "import-cookies": "electron scripts/import-cookies.js",
+    "probe:live": "electron scripts/live-capture-probe.js",
+    "probe:turn": "electron scripts/turn-probe.js",
+    "login-state": "electron scripts/login-state-cli.js"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}

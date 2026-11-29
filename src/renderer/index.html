@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>微信读书导出</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>微信读书导出</span>
+      <span class="sub">WeRead → EPUB</span>
+    </div>
+    <div class="actions">
+      <div class="auth" id="auth">
+        <span class="auth-dot" id="auth-dot"></span>
+        <span id="auth-text">检测登录态…</span>
+        <button id="btn-login" class="ghost tiny">登录</button>
+        <button id="btn-logout" class="ghost tiny" hidden>退出登录</button>
+      </div>
+      <button id="btn-folder" class="ghost">打开输出文件夹</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card input-card">
+      <label for="book-input">书籍链接或 ID</label>
+      <div class="row">
+        <input id="book-input" type="text" spellcheck="false"
+               placeholder="https://weread.qq.com/web/reader/xxxxxxx 或 3300207802" />
+        <button id="btn-start" class="primary">开始导出</button>
+        <button id="btn-stop" class="danger" disabled>停止</button>
+      </div>
+      <div class="row small">
+        <span>节奏</span>
+        <label class="seg"><input type="radio" name="speed" value="slow" />稳妥</label>
+        <label class="seg"><input type="radio" name="speed" value="normal" checked />标准</label>
+        <label class="seg"><input type="radio" name="speed" value="fast" />快速</label>
+        <button id="btn-export-state" class="ghost tiny">导出登录态</button>
+        <button id="btn-import-state" class="ghost tiny">导入登录态</button>
+        <span class="hint" id="login-hint">首次使用需要扫码登录（登录态保存在 persist:weread 分区）</span>
+      </div>
+    </section>
+
+    <section class="card stats">
+      <div class="stat">
+        <div class="k">章节</div>
+        <div class="v" id="stat-chapters">0</div>
+      </div>
+      <div class="stat">
+        <div class="k">字符数</div>
+        <div class="v" id="stat-chars">0</div>
+      </div>
+      <div class="stat">
+        <div class="k">已翻页</div>
+        <div class="v" id="stat-pages">0</div>
+      </div>
+      <div class="stat wide">
+        <div class="k">当前章节</div>
+        <div class="v small" id="stat-chapter">—</div>
+      </div>
+    </section>
+
+    <div class="progress-track" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="statusline">
+      <span id="status">待命</span>
+      <span id="result" class="result"></span>
+    </div>
+
+    <section class="card log-card">
+      <div class="log-head">
+        <span>日志</span>
+        <button id="btn-clear" class="ghost tiny">清空</button>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
