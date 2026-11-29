@@ -4,3 +4,4 @@ output/
 *.epub
 *.log
 .DS_Store
+test/fixtures/webpage.html

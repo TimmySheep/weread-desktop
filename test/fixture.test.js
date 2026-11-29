@@ -12,7 +12,11 @@ const path = require('path');
 const { buildDrawLog, parseOutline, parseMeta, FIXTURE } = require('./fixtures/buildDrawLog');
 const { splitPages, pageLines, norm } = require('../src/core/parser');
 
-test('snapshot file exists and is a real reader page', () => {
+const HAS_FIXTURE = fs.existsSync(FIXTURE);
+const fixtureTest = (name, fn) =>
+  test(name, { skip: HAS_FIXTURE ? false : '缺少本地真实页面快照 test/fixtures/webpage.html（含受版权保护的正文，不随仓库分发）' }, fn);
+
+fixtureTest('snapshot file exists and is a real reader page', () => {
   const st = fs.statSync(FIXTURE);
   assert.ok(st.size > 500 * 1024, 'snapshot should be >500 KB, got ' + st.size);
   const html = fs.readFileSync(FIXTURE, 'utf8');
@@ -20,7 +24,7 @@ test('snapshot file exists and is a real reader page', () => {
   assert.ok(html.includes('outline_section_item_content_text_content'), 'snapshot must contain the outline panel');
 });
 
-test('parseMeta extracts real book metadata from the snapshot', () => {
+fixtureTest('parseMeta extracts real book metadata from the snapshot', () => {
   const meta = parseMeta(fs.readFileSync(FIXTURE, 'utf8'));
   assert.ok(meta.title.length > 0, 'title');
   assert.ok(meta.author.length > 0, 'author');
@@ -28,7 +32,7 @@ test('parseMeta extracts real book metadata from the snapshot', () => {
   assert.ok(meta.intro.length > 40, 'intro should be a real paragraph');
 });
 
-test('parseOutline returns a hierarchical outline', () => {
+fixtureTest('parseOutline returns a hierarchical outline', () => {
   const outline = parseOutline(fs.readFileSync(FIXTURE, 'utf8'));
   assert.ok(outline.length >= 20, 'expected many outline items, got ' + outline.length);
   const levels = new Set(outline.map((o) => o.level));
@@ -37,7 +41,7 @@ test('parseOutline returns a hierarchical outline', () => {
   assert.ok(outline.every((o) => o.text.length > 0));
 });
 
-test('buildDrawLog lays the outline into two-column page frames', () => {
+fixtureTest('buildDrawLog lays the outline into two-column page frames', () => {
   const log = buildDrawLog({ imageEvery: 3 });
   assert.ok(log.frames.length >= 2, 'frames: ' + log.frames.length);
   assert.ok(log.catalog.length >= 3, 'catalog: ' + log.catalog.length);
@@ -57,7 +61,7 @@ test('buildDrawLog lays the outline into two-column page frames', () => {
   for (const k of ['t', 'x', 'y', 'f', 'side', 'seq']) assert.ok(k in g, 'missing ' + k);
 });
 
-test('every catalogue heading appears somewhere in the draw log', () => {
+fixtureTest('every catalogue heading appears somewhere in the draw log', () => {
   const log = buildDrawLog({});
   const allText = norm(log.frames.map((f) => f.chars.map((c) => c.t).join('')).join(''));
   for (const title of log.catalog) {
@@ -67,7 +71,7 @@ test('every catalogue heading appears somewhere in the draw log', () => {
   }
 });
 
-test('draw log carries illustrations when requested', () => {
+fixtureTest('draw log carries illustrations when requested', () => {
   const log = buildDrawLog({ imageEvery: 1 });
   const imgs = log.frames.flatMap((f) => f.images || []);
   assert.ok(imgs.length >= 1);

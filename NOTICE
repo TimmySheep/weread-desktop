@@ -1,0 +1,17 @@
+NOTICE
+======
+
+本项目「微信读书导出 · WeRead Desktop」的部分抓取与排版逻辑移植自：
+
+  WANGXIN-567/weread-book-exporter
+  https://github.com/WANGXIN-567/weread-book-exporter
+  许可证：MIT
+
+移植范围：Canvas 文本抓取思路、目录/章节识别、段落重组、EPUB 结构生成。
+上述部分的著作权归原作者所有，按 MIT 协议使用。
+
+本项目将其重写为 Node.js + Electron 实现，并增加了：
+  - 基于 CDP Page.addScriptToEvaluateOnNewDocument 的稳定注入路径
+  - 封面来源校验（避免 bookInfo 串号导致的错误封面）
+  - 登录态持久化与导入/导出
+  - 断点续传
